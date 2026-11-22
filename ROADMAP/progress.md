@@ -28,7 +28,8 @@ Level: 🟡 Intermediate
 - [x] Modules — voir section "Python" ci-dessus
 - [x] Package — voir section "Python" ci-dessus
 - [ ] Imports
-- [ ] Context managers
+- [~] Iterators — 🟡 Developing séance du 2026-10-21/28 (cible 🟢) : distinction iterable/iterator expliquée correctement en mots propres ; `Plage1` (iterator manuel) et `Plage2` (`__iter__` générateur) finalement correctes et ré-itérables, mais après 3 itérations guidées — valeurs codées en dur, puis curseur stocké dans `self` du générateur (piège du curseur partagé reproduit après explication), tests affaiblis deux fois (un seul cas ; `list(Plage(...))` sur objets neufs au lieu du même objet). Défense générateur vs classe iterator non produite seul. Note : `PYTHON/notes/data_structures/iterators/iterators_note.md`. Pour 🟢 : exercice autonome court (iterable réutilisable sur un fichier) sans indices. **2026-10-28 : consolidation reportée à la demande de l'apprenant** (priorité au rythme) — reste 🟡 ; à réinvestir dans les exercices `Context managers` (générateur + `with` sur fichier).
+- [x] Context managers — 🔵 Advanced séance du 2026-10-28 → 2026-11-21 : ex.1 `Minuteur` (classe + `@contextmanager`), ex.2 `Transaction` sqlite3 (commit/rollback selon `exc_type`, traduction `from`), ex.3 revue de code `REVIEW/context_manager_review/` : swallow + `close()` hors `finally` (`connexion_db`) ; verrou non exclusif `"w"` → `open(..., "x")` atomique, acquisition dans `__init__`, `return True` (`VerrouFichier`). Prédiction juste sans exécuter : `__exit__` non appelé si `__enter__` échoue → nettoyage dans `__enter__` lui-même, implémenté. `VerrouDejaPrisError(...) from exc`, masquage d'exception dans `__exit__` évité (`raise` seulement si `exc_type is None`). Défense ownership `connexion_db` vs `Transaction` argumentée. Réserves : problème principal du verrou trouvé après une question guidée ; confusion verbale `__enter__`/`__exit__` récurrente (code juste). Faiblesse transverse **tests** (à traiter dans Testing) : tests inversés à deux reprises, affirmations par `print`, test 4 qui exerce une copie du code (ne peut pas échouer — vérifié par mutation). Différé : `async with`, `ExitStack`, `ContextDecorator`, réentrance.
 - [ ] Descriptor
 - [ ] Protocols
 - [ ] Type hints
@@ -44,7 +45,7 @@ Level: 🔴 Beginner
 
 - [x] Classes
 - [x] Objects
-- [x] Inheritance
+- [] Inheritance
 - [ ] Composition
 - [ ] Polymorphism
 - [ ] DataClasses

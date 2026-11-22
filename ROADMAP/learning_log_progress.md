@@ -154,6 +154,7 @@ avec des valeurs négatives).
   "je ne comprends pas" plutôt que d'improviser une explication approximative.
 
 ### Points encore faibles
+
 - Set comprehension (`{expr for x in iterable}`) : jamais pratiquée, syntaxe
   non testée malgré la maîtrise du dict comprehension équivalent.
 - Lisibilité/seuil comprehension vs boucle classique : réponse correcte en
@@ -996,3 +997,112 @@ environments`). Passage naturel à la Phase 2 (`Iterators`, `Context
 managers`, `Type hints`, `Protocols`, `OOP`/`Composition` — ce dernier
 explicitement prévu en réemploi sur `v_001_intermediare`, cf.
 `conception.md`). À l'apprenant de choisir l'ordre.
+
+---
+
+## 2026-10-21 → 2026-10-28 — Iterators (protocole, iterable vs iterator)
+
+### Concept étudié
+Protocole itérateur (`__iter__`/`__next__`/`StopIteration`), ce que fait
+`for`, iterable réutilisable vs iterator à usage unique, piège du curseur
+partagé (`return self`), trois façons de rendre une classe iterable
+(iterator séparé, `__iter__` générateur, délégation). Explication directe
+sans diagnostic, à la demande explicite de l'apprenant.
+
+### Niveau démontré
+🟡 Developing (cible 🟢 Competent, non encore atteinte)
+
+### Compétences démontrées (preuves)
+- Prédiction correcte de l'épuisement de `zip` et de la réutilisabilité
+  de `dict.items()` (view), avec la bonne explication.
+- Définition iterable/iterator en mots propres, exemples justes
+  (`list`, `range` / `iter([...])`, objet fichier).
+- `Plage1` (iterator manuel) : ordre « mémoriser puis avancer » trouvé
+  seul après question guidée ; version finale propre.
+- `Plage2` : correctif final juste (position en variable locale du
+  générateur). Test ajouté de sa propre initiative : `Plage(2, 5, 10) == [2]`.
+
+### Points encore faibles
+- 1re version : `range(0, self.fin, 2)` codé en dur et `if debut == 0`
+  ajoutés pour faire passer l'unique test.
+- 2e version de `Plage2` : position stockée dans `self.debut`, donc le
+  piège du curseur partagé a été reproduit juste après avoir été expliqué.
+  Repéré par le mentor, pas par l'apprenant.
+- Tests affaiblis deux fois : un test de ré-itérabilité réécrit sur des
+  objets neufs, puis le test des boucles imbriquées retiré au lieu d'être
+  complété. Réflexe à construire : un test doit pouvoir échouer.
+- Explication « la position vit dans `__next__` » fausse alors que le code
+  était juste. Question 2 (lien avec `return self`) et question 3 (générateur
+  vs classe iterator) non répondues seul : expliquées par le mentor.
+- `zip` confondu avec un produit cartésien (lacune d'API, corrigée).
+
+### Prochain point recommandé
+Exercice de consolidation autonome, sans indices : un iterable réutilisable
+qui parcourt les lignes non vides d'un fichier (réemploi de l'itération
+`for line in f`, différée depuis `Files`). S'il est réussi, passer à 🟢 puis
+à `Context managers`.
+
+---
+
+## 2026-10-28 → 2026-11-03 — Context managers
+
+### Concept étudié
+Protocole `__enter__`/`__exit__`, expansion de `with`, valeur liée par `as`,
+suppression par retour truthy, `@contextlib.contextmanager` (`gen.throw` au
+`yield`, `try/finally` autour du `yield`). Explication directe (concept 🔴).
+Iterators laissés à 🟡 : consolidation reportée à la demande de l'apprenant.
+
+### Niveau démontré
+🟡 Developing (cible 🔵 Advanced, non atteinte ; concept clôturé à la demande
+de l'apprenant, corrigé fourni sur demande explicite)
+
+### Compétences démontrées (preuves)
+- A1/A2/A3 justes sans exécuter : ordre d'exécution autour du `yield`, fuite
+  sans `try/finally` et correction, `finally` qui ne supprime pas l'exception,
+  suppression via `return True`.
+- `Minuteur` en deux versions fonctionnelles ; idée de `yield` un objet
+  mutable trouvée seul.
+- Test d'exception avec drapeau `exception_attrapee` construit seul ;
+  expérience des bugs A (`return True`) et B (sans `try/finally`) menée,
+  chaque bug détecté par une assertion différente.
+
+### Points encore faibles
+- Explication « `__exit__` doit renvoyer `self` pour `as m` » (code juste,
+  explication fausse) ; corrigée après question.
+- Tests jamais vus passer sur les versions correctes ; version générateur
+  correcte sans test d'exception.
+- Prédiction du bug B non faite avant exécution ; question « pourquoi
+  l'exception n'est-elle pas perdue sans `try/finally` » non répondue seul
+  (réponse fournie par le mentor).
+- `exc_type` jamais exploité ; pas d'exercice sur ressource réelle.
+
+### Prochain point recommandé
+Réinvestir en projet : context manager de transaction (commit/rollback selon
+`exc_type`) dans `v_001_intermediare`. Concepts suivants possibles :
+`Type hints`, `Protocols`, ou `Composition` (OOP).
+
+### Mise à jour 2026-11-08 — exercice 2 `Transaction` → 🟢 Competent
+- Context manager sur ressource réelle (`sqlite3`) écrit seul : commit /
+  rollback selon `exc_type`, traduction `IntegrityError` → `ErreurDoublon`
+  chaînée par `from`, rollback placé avant la traduction (justifié).
+- Q3 juste : lever une exception traduite n'est pas supprimer.
+- Faiblesse principale, transverse : tests qui ne peuvent pas échouer
+  (vérification par `print`, `assert` à l'intérieur de l'`except`). Corrigé
+  après 3 itérations et un indice niveau 4. Vérifié par le mentor avec deux
+  bugs injectés : chacun fait échouer une assertion.
+- Prochain point : exercice 3 (revue de code) pour viser 🔵.
+
+### Mise à jour 2026-11-21 — exercice 3 (revue de code) → 🔵 Advanced
+- `connexion_db` : swallow et `close()` hors `finally` diagnostiqués ; un
+  premier correctif réintroduisait le swallow (`except sqlite3.Error` sans
+  `raise`), corrigé. Tests rendus isolés et relançables, échouant pour la
+  raison annoncée (vérifié par instrumentation).
+- `VerrouFichier` : verrou non exclusif (mode `"w"`) trouvé après question
+  sur la docstring ; correction atomique `open(..., "x")`, exception métier
+  `VerrouDejaPrisError` chaînée, nettoyage d'un `__enter__` partiellement
+  réussi, pas de masquage de l'exception du bloc dans `__exit__`.
+- Faiblesse transverse tests : tests inversés (×2), `print` à la place
+  d'`assert`, test 4 qui teste une copie du code au lieu du code réel
+  (mutation non détectée). À reprendre dans `Testing` (doublures de test,
+  conception pour la testabilité).
+- Prochain point : choisir parmi `Type hints`, `Protocols`, `Composition`.
