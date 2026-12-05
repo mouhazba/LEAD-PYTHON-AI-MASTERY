@@ -1106,3 +1106,45 @@ Réinvestir en projet : context manager de transaction (commit/rollback selon
   (mutation non détectée). À reprendre dans `Testing` (doublures de test,
   conception pour la testabilité).
 - Prochain point : choisir parmi `Type hints`, `Protocols`, `Composition`.
+
+---
+
+## 2026-11-21 → 2026-12-05 — Testing (pytest), exercice 1 : tester `Plage1`
+
+### Concept étudié
+Phase A n°1 (roadmap réorganisé le 2026-11-21). Explication directe (🔴) :
+`assert` vs `print`, Arrange/Act/Assert, découverte pytest, `pytest.raises`
+(+ `match`), vérification par mutation. Note :
+`PYTHON/advances/crosscutting_foundations/pytest_brief/`.
+
+### Niveau démontré
+🟡 Developing (cible 🔵, premier cycle seulement)
+
+### Compétences démontrées (preuves)
+- 9 tests pytest sur `Plage1`, un comportement par test, noms explicites ;
+  ré-itérabilité testée sur le **même** objet (erreur du cycle Iterators
+  corrigée seule).
+- Test « iterator à curseur partagé » ajouté de sa propre initiative ; il a
+  ensuite attrapé une vraie régression.
+- `pas=0` : test écrit d'abord, vu rouge (`DID NOT RAISE ValueError`), puis
+  `ValueError` dans `__init__` → vert ; défense « fail fast ».
+- Test redondant (« fin exclue ») retiré avec justification correcte.
+- Deux mutations réelles (`+ 1` sur le pas ; curseur unique) avec sorties.
+- Analyse juste du pas négatif (boucle infinie / `[]` vs `range`).
+
+### Points encore faibles
+- Liste de comportements d'abord sur `zip`/`.items()` (pas le code testé) ;
+  question Q3 et simulation du curseur partagé inversées au premier essai.
+- Annulation de mutation incomplète, non vue car un seul test relancé.
+- Hygiène de fichier : copies successives des classes, sorties pytest collées
+  dans le code, `assert(...)` avec parenthèses (corrigé).
+- 5a (« un test ne prouve que s'il peut échouer ») formulée après guidage.
+
+### Différé
+Pas négatif (supporter ou refuser) ; fixtures, `tmp_path`, `parametrize`,
+doublures de test, `conftest.py`, layout `src/`.
+
+### Prochain point recommandé
+Exercice pytest 2 : iterable réutilisable sur un fichier, testé avec
+fixtures + `tmp_path` + `parametrize` — sert aussi de critère Iterators 🟢.
+
