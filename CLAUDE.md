@@ -82,6 +82,7 @@ Use the appropriate specialized Skill when its domain is relevant.
 `learning_coach` is the primary pedagogical Skill.
 
 Other Skills should complement it rather than duplicate its role.
+
 ## Mentoring conventions (agreed with the learner)
 
 These conventions were agreed during past sessions. They live here (not only
