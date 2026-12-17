@@ -1,15 +1,16 @@
 # pytest — l'essentiel (Phase A n°1)
 
 > Note de référence, séance du 2026-11-21.
-> Exercice associé : `exercice_01_tester_plage.md` (même dossier) ; tests : `PYTHON/exercices/iterators/test_plage.py`
+> Exercices associés (même dossier) : `exercice_01_tester_plage.md` (§1–5),
+> `exercice_02_iterable_fichier.md` (§6–9, ajoutés le 2026-12-05).
 
 **Cible : 🔵 Advanced** — concept transverse (valide tous les concepts suivants)
 et faiblesse récurrente (tests qui ne peuvent pas échouer).
 
 **Couvert ici** : `assert` + pytest, tester une exception, vérifier qu'un test
-peut échouer.
-**Différé** (exercices suivants) : fixtures, `tmp_path`, `parametrize`,
-doublures de test (mocks), `conftest.py`, layout `src/`.
+peut échouer (§1–5) ; fixtures, `tmp_path`, `parametrize` (§6–9).
+**Différé** : doublures de test (mocks), `conftest.py`, scopes de fixtures,
+layout `src/`.
 
 ---
 
@@ -118,3 +119,82 @@ FAILED test_stats.py::test_moyenne_de_plusieurs_notes
 
 > Les trois premières ont déjà été rencontrées dans mes exercices
 > (Context managers, 2026-11-08 → 2026-11-21).
+
+---
+
+## 6. Fixtures — préparer les données une seule fois
+
+**Problème** : plusieurs tests répètent le même *Arrange* (créer un fichier,
+un objet…). Copier-coller = duplication, et un oubli dans une copie fausse
+un test.
+
+**Définition** : une **fixture** est une fonction décorée par
+`@pytest.fixture`. Un test la **demande en la nommant comme paramètre** ;
+pytest l'appelle lui-même et passe le résultat au test (on parle
+d'**injection de dépendance**, *dependency injection* — on retrouvera la même
+idée dans FastAPI avec `Depends`).
+
+```python
+@pytest.fixture
+def notes():
+    return [10, 12, 14]
+
+def test_moyenne(notes):          # pytest appelle notes() et injecte le résultat
+    assert moyenne(notes) == 12
+```
+
+- Par défaut, la fixture est **ré-exécutée pour chaque test** : chaque test
+  reçoit une valeur neuve → les tests restent **indépendants**.
+- On n'appelle **jamais** une fixture soi-même (`notes()` dans le test) :
+  on la demande en paramètre.
+- Une fixture peut utiliser `yield` au lieu de `return` : le code après
+  `yield` est le **nettoyage** (*teardown*) — même idée que
+  `@contextmanager`.
+
+## 7. `tmp_path` — un dossier temporaire par test
+
+`tmp_path` est une fixture **fournie par pytest** : un `pathlib.Path` vers un
+dossier **neuf et unique pour chaque test**.
+
+```python
+def test_lit_un_fichier(tmp_path):
+    chemin = tmp_path / "donnees.txt"
+    chemin.write_text("a b\nc\n", encoding="utf-8")
+    ...
+```
+
+- Le dépôt n'est jamais pollué, aucun nettoyage à écrire.
+- Pas de dépendance à un fichier qui existe « par hasard » sur ta machine :
+  le test crée exactement les données dont il a besoin → reproductible.
+- Une fixture peut elle-même demander `tmp_path` en paramètre.
+
+## 8. `parametrize` — même test, plusieurs jeux de données
+
+```python
+@pytest.mark.parametrize("contenu, attendu", [
+    ("a b\nc\n", 3),
+    ("", 0),
+    ("\n\n", 0),
+])
+def test_compter_mots(tmp_path, contenu, attendu):
+    chemin = tmp_path / "f.txt"
+    chemin.write_text(contenu, encoding="utf-8")
+    assert compter_mots(chemin)["mots"] == attendu
+```
+
+- Chaque tuple devient **un test séparé** dans le rapport : un cas qui échoue
+  n'empêche pas les autres et on voit lequel (`test_compter_mots[-0]`…).
+- Les noms dans la chaîne (`"contenu, attendu"`) = noms des paramètres du test.
+- **Quand ne pas l'utiliser** : quand les cas demandent une logique ou des
+  `assert` différents → ce sont des comportements différents → tests séparés.
+  `parametrize` factorise des **données**, pas des comportements.
+
+## 9. Erreurs classiques (fixtures / fichiers)
+
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| Appeler la fixture dans le test (`notes()`) | Erreur pytest | La demander en paramètre |
+| État partagé au niveau module (liste globale modifiée par les tests) | Les tests dépendent de leur ordre | Fixture (valeur neuve par test) |
+| Fichier de test écrit dans le dépôt / chemin relatif | Pollution, test qui dépend du dossier courant | `tmp_path` |
+| `parametrize` avec des cas de nature différente | Test illisible, échec ambigu | Tests séparés |
+
