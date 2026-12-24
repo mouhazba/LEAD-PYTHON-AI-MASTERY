@@ -1,17 +1,14 @@
-import os
+from pathlib import Path
+
 
 class LignesFichier:
-    def __init__(self, file_name):
-        ...
-"""
-class LignesFichier:
-    def __init__(self, file_name):
-        if not os.path.exists(file_name):
-            raise
-        with open(file_name) as f:
-            while line:= f.read():
-                line_cleaned = line.strip()
-                if not line_cleaned or line_cleaned.isspace():
-                    ...
-"""
-                
+    def __init__(self, chemin):
+        self.chemin = Path(chemin)
+
+    def __iter__(self):
+        with self.chemin.open("r", encoding="utf-8") as fichier:
+            for ligne in fichier:
+                ligne = ligne.strip()
+                if ligne:
+                    yield ligne
+

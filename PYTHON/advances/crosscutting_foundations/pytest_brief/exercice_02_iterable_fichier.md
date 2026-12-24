@@ -68,13 +68,30 @@ mutation fait toujours échouer le bon cas.
 
 ## Suivi
 
-> État au 2026-12-17 : `lignes_fichier.py` et `test_lignes_fichier.py`
-> commités en cours de travail (`3209d61`) ; suite : 1 test rouge
-> (`test_nombre_linges`), 9 verts. Pas encore revu par le mentor.
+> État au 2026-12-20 : classe `LignesFichier` écrite sans aide (générateur dans
+> `__iter__`, `with` + `Path.open`), suite complète 16 verte (vérifiée par le
+> mentor). Rouge initial vu, mais pour une seule raison (`TypeError`, classe
+> vide). Test du comportement 6 par `mock_open` abandonné (le patch de
+> `builtins.open` n'intercepte pas `Path.open` ; `with` sur un mock n'appelle
+> pas `close`) → remplacé par `test_lecture_differee`, prouvé par mutation
+> (lecture dans `__init__` → seul ce test échoue). 6b : fermeture garantie
+> par `with`, jugée non observable simplement — juste.
+> 2026-12-24 : `exists()` ajouté puis retiré (redondant avec `open()` ;
+> TOCTOU / LBYL vs EAFP expliqués par le mentor, la 2ᵉ question n'ayant pas
+> été répondue). Comportements réécrits en affirmations précises.
+> Mutation 1 (`strip()` retiré) : 5 tests rouges (non ciblée, prédiction
+> partielle). Mutation 2 (iterator stocké dans `__init__`) : exactement
+> `test_multiple_iterations` + `test_nested_loop`, **prédits correctement**,
+> reproduits par le mentor. Point de vigilance : les sorties collées ne
+> montraient que `test_lignes_fichier.py` (7 tests) ; l'apprenant lançait
+> aussi `python -m pytest PYTHON/exercices/iterators/` (16 verts) sans le
+> coller. Habitude à garder : coller la sortie de la suite complète.
+> Reste ouvert : partie B, défense a/b/c (+ question `break` en cours de
+> parcours).
 
-- [ ] A1. Comportements
-- [ ] A2–A3. Tests rouges → classe → vert
-- [ ] A4. Fixture + `tmp_path` + `parametrize` + fichier inexistant
-- [ ] A5. Deux mutations + suite complète
+- [x] A1. Comportements (affirmations précises, au-dessus de chaque test)
+- [x] A2–A3. Tests rouges → classe → vert
+- [x] A4. Fixture + `tmp_path` + `parametrize` + fichier inexistant
+- [x] A5. Deux mutations + suite complète (16 verts)
 - [ ] B. Refactor paramétré de `test_plage.py`
 - [ ] Défense a / b / c
