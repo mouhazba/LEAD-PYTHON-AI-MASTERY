@@ -198,3 +198,50 @@ def test_compter_mots(tmp_path, contenu, attendu):
 | Fichier de test écrit dans le dépôt / chemin relatif | Pollution, test qui dépend du dossier courant | `tmp_path` |
 | `parametrize` avec des cas de nature différente | Test illisible, échec ambigu | Tests séparés |
 
+
+## 10. Layout `src/` + `tests/`
+
+**Problème** : code et tests mélangés dans un dossier → on ne sait plus ce
+qui est livré et ce qui sert à vérifier. Un projet sépare les deux :
+
+```
+mon_projet/
+├── pyproject.toml        # configuration du projet (dont pytest)
+├── src/
+│   └── boutique/         # le package : le code livré
+│       ├── __init__.py
+│       └── prix.py
+└── tests/                # les tests
+    ├── conftest.py
+    └── test_prix.py
+```
+
+Dans un test, on importe depuis le **package**, jamais depuis `src` :
+`from boutique.prix import total`.
+
+## 11. Comment pytest trouve le code
+
+`import boutique` cherche dans les dossiers listés par `sys.path`.
+
+- Par défaut, pytest y ajoute le dossier **du fichier de test** (s'il n'a pas
+  de `__init__.py`). Un module voisin du test est donc trouvé ; un module
+  rangé dans `src/` ne l'est pas → `ModuleNotFoundError`.
+- On déclare `src` dans `pyproject.toml` :
+
+```toml
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+```
+
+`pythonpath` : dossiers ajoutés à `sys.path`, pour pytest seulement.
+`testpaths` : où chercher les tests si on ne donne pas de chemin.
+
+## 12. `conftest.py` — partager des fixtures
+
+Une fixture écrite dans `tests/conftest.py` est disponible dans **tous** les
+tests de ce dossier et de ses sous-dossiers.
+
+- **On ne l'importe jamais** : pytest charge ce fichier lui-même, et le test
+  demande la fixture en paramètre, comme d'habitude.
+- Une fixture utilisée par **un seul** fichier reste dans ce fichier.
