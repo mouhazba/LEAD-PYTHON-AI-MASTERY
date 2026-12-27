@@ -1148,3 +1148,38 @@ doublures de test, `conftest.py`, layout `src/`.
 Exercice pytest 2 : iterable réutilisable sur un fichier, testé avec
 fixtures + `tmp_path` + `parametrize` — sert aussi de critère Iterators 🟢.
 
+---
+
+## 2026-12-05 → 2026-12-27 — Testing (pytest), exercice 2 : iterable sur fichier
+
+### Concept étudié
+Fixtures, `tmp_path`, `parametrize` (+ `pytest.param(..., id=...)`), tests
+par mutation ; consolidation Iterators avec `LignesFichier`.
+
+### Niveau démontré
+- Testing : 🟡 Developing (cible 🔵).
+- Iterators : 🟡 → 🟢 Competent (cible atteinte).
+
+### Compétences démontrées (preuves)
+- `LignesFichier` correcte et ré-itérable, écrite sans indice de conception.
+- 7 tests sur `LignesFichier` ; 5 tests de `Plage1` fusionnés en un test
+  paramétré avec ids ; suite de 16 tests verte.
+- Mutations « iterator dans `__init__` » et `pas=1` → `pas=2` : tests en échec
+  prédits exactement, puis annulation vérifiée.
+- Défense : `break` et fermeture du générateur, isolation par `tmp_path`,
+  limites de `parametrize` expliquées correctement.
+
+### Points encore faibles
+- 4 tests supprimés pendant un refactor sans le voir : contrôler le nombre
+  de tests collectés, pas seulement la couleur.
+- Changements non signalés dans les fichiers soumis (`exists()`, `pas=1`).
+- Défense a incomplète : fermeture et moment de l'erreur non traités.
+- Premier test comparant l'objet à un entier ; test par mock couplé à
+  l'implémentation (abandonné).
+
+### Différé
+Doublures de test (mocks), `conftest.py`, layout `src/` ; pas négatif.
+
+### Prochain point recommandé
+Exercice pytest 3 : `conftest.py`, layout `src/` + `tests/`, imports dans
+les tests (couvre aussi « Imports (avancé) »).

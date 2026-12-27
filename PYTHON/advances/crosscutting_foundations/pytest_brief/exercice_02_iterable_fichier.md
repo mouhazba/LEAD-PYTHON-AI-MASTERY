@@ -86,12 +86,16 @@ mutation fait toujours échouer le bon cas.
 > montraient que `test_lignes_fichier.py` (7 tests) ; l'apprenant lançait
 > aussi `python -m pytest PYTHON/exercices/iterators/` (16 verts) sans le
 > coller. Habitude à garder : coller la sortie de la suite complète.
-> Reste ouvert : partie B, défense a/b/c (+ question `break` en cours de
-> parcours).
+> 2026-12-26 : partie B faite. 5 tests fusionnés (`args` + unpacking, ids via
+> `pytest.param`). En ajoutant les ids, 4 tests supprimés par erreur (12
+> collectés au lieu de 16), non vu avant signalement ; restaurés. Mutation
+> `pas=1` → `pas=2` : seul `pas_par_defaut` échoue, prédit correctement.
+> 2026-12-27 : défense faite. `break` et b/c justes ; a incomplète (fermeture
+> et moment de l'erreur non traités). **Exercice terminé.**
 
 - [x] A1. Comportements (affirmations précises, au-dessus de chaque test)
 - [x] A2–A3. Tests rouges → classe → vert
 - [x] A4. Fixture + `tmp_path` + `parametrize` + fichier inexistant
 - [x] A5. Deux mutations + suite complète (16 verts)
-- [ ] B. Refactor paramétré de `test_plage.py`
-- [ ] Défense a / b / c
+- [x] B. Refactor paramétré de `test_plage.py`
+- [x] Défense a / b / c

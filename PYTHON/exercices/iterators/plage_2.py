@@ -24,7 +24,7 @@ class Plage1:
         return Plage1Iterator(self.debut, self.fin, self.pas) # nouveau curseur
 
 class Plage1Iterator:
-    def __init__(self, debut, fin, pas=1): # ietrator: Contient l'etat du parcours
+    def __init__(self, debut, fin, pas): # ietrator: Contient l'etat du parcours
         self.current = debut
         self.fin = fin
         self.pas = pas
@@ -39,6 +39,3 @@ class Plage1Iterator:
         courant = self.current
         self.current += self.pas
         return courant
-
-
-
