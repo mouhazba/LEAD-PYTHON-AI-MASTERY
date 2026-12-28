@@ -1,5 +1,5 @@
 import pytest
-from lignes_fichier import LignesFichier
+from PYTHON.exercices.iterators.lignes_fichier import LignesFichier
 
 
 # creation d'un fichier temporaire pour les tests

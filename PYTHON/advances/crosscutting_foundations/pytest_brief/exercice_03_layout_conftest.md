@@ -64,9 +64,9 @@ Layout `src/`, `pip install -e .`, scopes de fixtures, doublures de test
 ---
 
 ## Suivi
-- [ ] 1. Déplacement des tests
-- [ ] 2. Erreur prédite et expliquée
-- [ ] 3. Imports + `pyproject.toml`, 16 verts avec les deux commandes
+- [x] 1. Déplacement des tests
+- [x] 2. Erreur prédite et expliquée (2026-12-27, juste du premier coup)
+- [x] 3. Imports + `pyproject.toml`, 16 verts avec les deux commandes (prédictions justes)
 - [ ] 4. `compter_lignes` + tests
 - [ ] 5. `conftest.py`
 - [ ] 6. Total annoncé, suite verte

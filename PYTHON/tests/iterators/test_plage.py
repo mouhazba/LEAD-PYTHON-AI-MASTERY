@@ -1,6 +1,6 @@
 import pytest
 
-from plage_2 import Plage1
+from PYTHON.exercices.iterators.plage_2 import Plage1
 
 # parametrage des tests cas-nominal, pas-par-defaut, debut-superieur-fin, debut-egal-fin, pas-depassant-fin
 @pytest.mark.parametrize(
