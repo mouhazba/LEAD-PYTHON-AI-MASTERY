@@ -1,7 +1,6 @@
 import pytest
 from PYTHON.exercices.iterators.lignes_fichier import LignesFichier
 
-
 # creation d'un fichier temporaire pour les tests
 @pytest.fixture
 def example_file(tmp_path):
@@ -20,12 +19,11 @@ def test_lignes_nettoyees(example_file):
 @pytest.mark.parametrize(
         "content, expected",
         [
-            pytest.param("", [], id="fichier vide"),
-            pytest.param(" \n\t \n", [], id="lignes vides")
+            pytest.param("", [], id="fichier_vide"),
+            pytest.param(" \n\t \n", [], id="lignes_vides")
         ])
-def test_lignes_vides_et_lignes_spaces(tmp_path, content, expected):
-    example_file = tmp_path / "test_file.txt"
-    example_file.write_text(content, encoding="utf-8")
+def test_lignes_vides_et_lignes_spaces(creer_fichier, content, expected):
+    example_file = creer_fichier(content)
     readfile = LignesFichier(example_file)
     assert list(readfile) == expected
 

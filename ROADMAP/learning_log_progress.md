@@ -1183,3 +1183,38 @@ Doublures de test (mocks), `conftest.py`, layout `src/` ; pas négatif.
 ### Prochain point recommandé
 Exercice pytest 3 : `conftest.py`, layout `src/` + `tests/`, imports dans
 les tests (couvre aussi « Imports (avancé) »).
+
+---
+
+## 2026-12-27 → 2026-12-28 — Testing (pytest), exercice 3 : séparer les tests, imports, `conftest.py`
+
+### Concept étudié
+Séparation code/tests, `sys.path`, `pyproject.toml` (`pythonpath`,
+`testpaths`), `conftest.py`, factory fixture, imports relatifs et circulaires.
+
+### Niveau démontré
+- Imports (avancé) : 🟢 Competent (cible atteinte).
+- Testing : 🟡 Developing (cible 🔵).
+
+### Compétences démontrées (preuves)
+- Structure `PYTHON/tests/<thème>/` : idée de départ de l'apprenant.
+- Erreurs d'import prédites et expliquées avec `sys.path` du premier coup.
+- `compter_lignes` : tests d'abord, rouge sur `assert`, import relatif,
+  comptage sans charger le fichier en mémoire.
+- Fixture `creer_fichier` (factory) placée au plus près de ses tests.
+- Mutation `+= 1` → `+= 2` : 2 échecs prédits avec les valeurs.
+- Défense a/b/c/d juste, dont l'import circulaire.
+
+### Points encore faibles
+- Cas mixte (lignes vides et non vides) oublié au départ : une version
+  fausse passait les 3 premiers tests.
+- Fixture importée depuis `conftest.py`, corrigé après deux signalements.
+- Petites corrections à redemander (id mal orthographié) ; indentation
+  décalée après une mutation, visible seulement dans `git diff`.
+
+### Différé
+Layout `src/`, `pip install -e .`, scopes de fixtures.
+
+### Prochain point recommandé
+Exercice pytest 4 : doublures de test (`monkeypatch`, fakes, mocks) et
+conception pour la testabilité, avec choix des cas de test sans aide.

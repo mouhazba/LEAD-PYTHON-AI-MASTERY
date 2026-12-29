@@ -71,7 +71,7 @@ Layout `src/`, `pip install -e .`, scopes de fixtures, doublures de test
 - [x] 2. Erreur prédite et expliquée (2026-12-27, juste du premier coup)
 - [x] 3. Imports + `pyproject.toml`, 16 verts avec les deux commandes (prédictions justes)
 - [x] 4. `compter_lignes` + tests (rouge sur `assert`, puis 20 verts ; cas mixte ajouté après une version fausse non détectée)
-- [ ] 5. `conftest.py`
-- [ ] 6. Total annoncé, suite verte
-- [ ] 7. Mutation
-- [ ] Défense a / b / c / d
+- [x] 5. `conftest.py` : factory fixture `creer_fichier` dans `tests/iterators/` (import de la fixture retiré après deux signalements)
+- [x] 6. Total annoncé (20), suite verte
+- [x] 7. Mutation (`+= 1` → `+= 2` : 2 échecs sur 4, prédits avec leurs valeurs)
+- [x] Défense a / b / c / d (2026-12-28, quatre réponses justes) — **exercice terminé**
