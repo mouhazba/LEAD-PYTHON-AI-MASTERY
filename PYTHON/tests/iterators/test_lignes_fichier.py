@@ -20,8 +20,8 @@ def test_lignes_nettoyees(example_file):
 @pytest.mark.parametrize(
         "content, expected",
         [
-            ("", []), 
-            (" \n\t \n", [])
+            pytest.param("", [], id="fichier vide"),
+            pytest.param(" \n\t \n", [], id="lignes vides")
         ])
 def test_lignes_vides_et_lignes_spaces(tmp_path, content, expected):
     example_file = tmp_path / "test_file.txt"

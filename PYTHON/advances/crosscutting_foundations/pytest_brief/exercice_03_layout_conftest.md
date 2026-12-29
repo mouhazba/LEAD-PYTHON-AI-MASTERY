@@ -41,9 +41,12 @@ l'étape 5.
 4. Écrire d'abord les tests, puis `compter_lignes(chemin)` dans
    `statistiques.py` : renvoie le nombre de lignes non vides, en
    **réutilisant** `LignesFichier` (import relatif).
-5. `example_file` sert maintenant à deux fichiers de test : la placer dans un
-   `conftest.py`, sans duplication ni import. Choisir et justifier :
+5. Les deux tests paramétrés sur des contenus répètent la même préparation
+   (créer un fichier, y écrire `content`). La sortir dans une fixture
+   `creer_fichier` qui **renvoie une fonction** (*factory fixture*), placée
+   dans un `conftest.py`, sans import. Choisir et justifier :
    `PYTHON/tests/conftest.py` ou `PYTHON/tests/iterators/conftest.py` ?
+   `example_file` reste-t-elle dans `test_lignes_fichier.py` ?
 6. Annoncer le nombre total de tests attendu, puis lancer la suite.
 7. Une mutation de `compter_lignes`, prédite avant de lancer, puis annulée
    (`git diff` pour contrôler).
@@ -67,7 +70,7 @@ Layout `src/`, `pip install -e .`, scopes de fixtures, doublures de test
 - [x] 1. Déplacement des tests
 - [x] 2. Erreur prédite et expliquée (2026-12-27, juste du premier coup)
 - [x] 3. Imports + `pyproject.toml`, 16 verts avec les deux commandes (prédictions justes)
-- [ ] 4. `compter_lignes` + tests
+- [x] 4. `compter_lignes` + tests (rouge sur `assert`, puis 20 verts ; cas mixte ajouté après une version fausse non détectée)
 - [ ] 5. `conftest.py`
 - [ ] 6. Total annoncé, suite verte
 - [ ] 7. Mutation
